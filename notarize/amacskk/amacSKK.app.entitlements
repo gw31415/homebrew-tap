@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- amacSKK's macSKK/macSKK.entitlements: the sandboxed input method registers its IMK connection,
+     checks GitHub for releases, reads ~/.config (its settings are linked from dotfiles) and talks to neoskkd's socket. -->
+<plist version="1.0">
+<dict>
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<key>com.apple.security.temporary-exception.mach-register.global-name</key>
+	<string>io.github.gw31415.inputmethod.amacSKK_Connection</string>
+	<key>com.apple.security.network.client</key>
+	<true/>
+	<key>com.apple.security.temporary-exception.files.home-relative-path.read-only</key>
+	<array>
+		<string>/.config/</string>
+	</array>
+	<key>com.apple.security.temporary-exception.files.home-relative-path.read-write</key>
+	<array>
+		<string>/.config/amacskk/</string>
+	</array>
+	<key>com.apple.security.temporary-exception.sbpl</key>
+	<string>(allow network-outbound (remote unix-socket (path-regex #"/neoskkd\.sock$")))</string>
+</dict>
+</plist>
