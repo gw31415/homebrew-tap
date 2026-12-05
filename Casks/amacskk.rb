@@ -1,11 +1,23 @@
 cask "amacskk" do
-  version :latest
-  sha256 :no_check
+  version "2.23.1,3"
+  sha256 "8b7a35a48731dda3d36f2aabe27cb8c6fe025f7a8018388817f78c5f2990c4fb"
 
-  url "https://github.com/gw31415/amacSKK/releases/download/stable/amacSKK.zip"
+  url "https://github.com/gw31415/amacSKK/releases/download/amacSKK-#{version.csv.first}-#{version.csv.second}/amacSKK.zip"
   name "amacSKK"
   desc "SKK input method using neoskkd (unofficial fork of macSKK)"
   homepage "https://github.com/gw31415/amacSKK"
+
+  # gw31415/amacSKK's release workflow pushes version and sha256 here.
+  livecheck do
+    url :url
+    regex(/^amacSKK[._-]v?(\d+(?:\.\d+)+)[._-](\d+)$/i)
+    strategy :github_latest do |json, regex|
+      match = json["tag_name"]&.match(regex)
+      next if match.blank?
+
+      "#{match[1]},#{match[2]}"
+    end
+  end
 
   depends_on macos: :ventura
 
@@ -27,6 +39,6 @@ cask "amacskk" do
 
     After the first install, add amacSKK in System Settings > Keyboard >
     Input Sources. Its input menu says when a newer build is out; then:
-      brew upgrade --cask --greedy-latest amacskk
+      brew upgrade --cask amacskk
   EOS
 end
