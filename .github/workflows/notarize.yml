@@ -156,11 +156,13 @@ jobs:
             exit 1
           }
 
-          # Inner code first, then the bundle (no --deep). An inner path gets
-          # entitlements from notarize/<app>/<file name>.entitlements if present.
+          # Inner code first, then the bundle (no --deep). An inner path (a file,
+          # or a nested bundle such as an .xpc) gets entitlements from
+          # notarize/<app>/<file name>.entitlements if present, and the bundle
+          # from notarize/<app>/<bundle>.entitlements.
           sign=(codesign --force --timestamp --options runtime --sign "${identity}")
           for path in "${inner[@]}"; do
-            [[ -f "${app}/${path}" && ! -L "${app}/${path}" ]] || { echo "::error::Missing ${path}"; exit 1; }
+            [[ -e "${app}/${path}" && ! -L "${app}/${path}" ]] || { echo "::error::Missing ${path}"; exit 1; }
             ent="${profile}/${path##*/}.entitlements"
             if [[ -f "${ent}" ]]; then
               "${sign[@]}" --entitlements "${ent}" "${app}/${path}"
@@ -168,7 +170,11 @@ jobs:
               "${sign[@]}" "${app}/${path}"
             fi
           done
-          "${sign[@]}" "${app}"
+          if [[ -f "${profile}/${bundle}.entitlements" ]]; then
+            "${sign[@]}" --entitlements "${profile}/${bundle}.entitlements" "${app}"
+          else
+            "${sign[@]}" "${app}"
+          fi
           codesign --verify --strict --deep -vv "${app}"
 
           codesign -dvv "${app}" 2>&1 | grep -F 'Authority=Developer ID Application:'

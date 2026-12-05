@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/octo-sts/app/refs/heads/main/pkg/octosts/octosts.TrustPolicy.json
+
+# Lets amacSKK's release workflow, through this tap's sign.yml, start notarize.yml here.
+issuer: https://token.actions.githubusercontent.com
+audience: octo-sts.dev
+subject_pattern: '^repo:gw31415(@24710985)?/amacSKK(@1484664734)?:.*$'
+
+claim_pattern:
+  repository: '^gw31415/amacSKK$'
+  repository_id: '^1484664734$'
+  repository_owner_id: '^24710985$'
+  repository_visibility: '^public$'
+  event_name: '^workflow_dispatch$'
+  ref: '^refs/heads/main$'
+  runner_environment: '^github-hosted$'
+  workflow_ref: '^gw31415/amacSKK/\.github/workflows/release\.yml@refs/heads/main$'
+  job_workflow_ref: '^gw31415/homebrew-tap/\.github/workflows/sign\.yml@refs/heads/main$'
+
+permissions:
+  actions: write
