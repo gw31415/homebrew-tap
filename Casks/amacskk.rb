@@ -2,12 +2,12 @@ cask "amacskk" do
   version :latest
   sha256 :no_check
 
-  url "https://github.com/gw31415/amacSKK/releases/latest/download/amacSKK.zip"
+  url "https://github.com/gw31415/amacSKK/releases/download/stable/amacSKK.zip"
   name "amacSKK"
   desc "SKK input method using neoskkd (unofficial fork of macSKK)"
   homepage "https://github.com/gw31415/amacSKK"
 
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   input_method "amacSKK.app"
 
@@ -26,7 +26,7 @@ cask "amacskk" do
     must be running. Settings are read from ~/.config/amacskk/config.toml.
 
     After the first install, add amacSKK in System Settings > Keyboard >
-    Input Sources. Its input menu says when a newer release is out; then:
+    Input Sources. Its input menu says when a newer build is out; then:
       brew upgrade --cask --greedy-latest amacskk
   EOS
 end
