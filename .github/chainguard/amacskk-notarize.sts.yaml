@@ -10,7 +10,7 @@ claim_pattern:
   repository_id: '^1484664734$'
   repository_owner_id: '^24710985$'
   repository_visibility: '^public$'
-  event_name: '^workflow_dispatch$'
+  event_name: '^(schedule|workflow_dispatch)$'
   ref: '^refs/heads/main$'
   runner_environment: '^github-hosted$'
   workflow_ref: '^gw31415/amacSKK/\.github/workflows/release\.yml@refs/heads/main$'
