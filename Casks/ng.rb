@@ -1,8 +1,8 @@
 cask "ng" do
   # version and sha256 are rewritten by gw31415/ng's release-macos.yml after
   # each nightly build: version is the build's short commit hash.
-  version "201b4673168b"
-  sha256 "6e27fee4bced076fca1d8cfabc18019442792abf133b2f61849093982299102c"
+  version "549d3146e688"
+  sha256 "4a511e94f19bfa71e5be12639c8895a6f4d468c99c5e0e594b8d65f64588717b"
 
   url "https://github.com/gw31415/ng/releases/download/nightly/ng-macos-arm64-#{version}.zip"
   name "ng"
