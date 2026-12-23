@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/octo-sts/app/refs/heads/main/pkg/octosts/octosts.TrustPolicy.json
+
+# Only version tags can publish the tested PuriCamera cask.
+issuer: https://token.actions.githubusercontent.com
+audience: octo-sts.dev
+subject_pattern: '^repo:gw31415(@24710985)?/PuriCamera(@1507611982)?:ref:refs/tags/v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
+
+claim_pattern:
+  repository: '^gw31415/PuriCamera$'
+  repository_id: '^1507611982$'
+  repository_owner_id: '^24710985$'
+  repository_visibility: '^public$'
+  event_name: '^(push|workflow_dispatch)$'
+  ref: '^refs/tags/v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
+  ref_type: '^tag$'
+  runner_environment: '^github-hosted$'
+  workflow_ref: '^gw31415/PuriCamera/\.github/workflows/macos\.yml@refs/tags/v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
+  job_workflow_ref: '^gw31415/PuriCamera/\.github/workflows/macos\.yml@refs/tags/v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
+
+permissions:
+  contents: write
