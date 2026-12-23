@@ -1,6 +1,6 @@
 cask "puricamera" do
-  version "0.2.0"
-  sha256 "94ff86406568d97a40ff275aac506a462259ce493b705c79ffb6f8651b8be9d4"
+  version "0.2.1"
+  sha256 "3e97665c0bc7ff2c5cc6a34028d22a2819bd01010ca3fe5f7c324df9b2603c64"
 
   url "https://github.com/gw31415/PuriCamera/releases/download/v#{version}/PuriCamera-macos-arm64.zip"
   name "PuriCamera"
