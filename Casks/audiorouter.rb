@@ -1,6 +1,6 @@
 cask "audiorouter" do
-  version "0.5.0"
-  sha256 "e8096dfa81ca961352531c8c7edfa766c5279d167010706168386beed00bbdb1"
+  version "0.6.0"
+  sha256 "2c88d10c1559f91e17b237fed2d94718508152b92e9d8824bed7720792904263"
 
   url "https://github.com/gw31415/audiorouter/releases/download/v#{version}/AudioRouter-macos-arm64.zip"
   name "AudioRouter"
@@ -15,7 +15,9 @@ cask "audiorouter" do
   depends_on arch: :arm64
   depends_on macos: :sequoia
 
-  binary "AudioRouter/audiorouter"
+  app "AudioRouter/AudioRouter.app"
+  binary "#{appdir}/AudioRouter.app/Contents/MacOS/audiorouter"
+  binary "#{appdir}/AudioRouter.app/Contents/MacOS/audiorouter-dashboard"
   bash_completion "AudioRouter/completions/audiorouter.bash"
   zsh_completion "AudioRouter/completions/audiorouter.zsh"
   fish_completion "AudioRouter/completions/audiorouter.fish"
@@ -32,6 +34,9 @@ cask "audiorouter" do
 
   caveats <<~EOS
     Installing or removing AudioRouter restarts Core Audio and briefly interrupts audio.
-    Run audiorouter dashboard to add virtual devices and configure routes.
+    Open AudioRouter.app or run audiorouter dashboard to configure routes.
+    If upgrading from a standalone service, close the old dashboard and run
+    audiorouter service restart. For login startup, run audiorouter service enable
+    again to register the bundled executable.
   EOS
 end
