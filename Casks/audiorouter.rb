@@ -25,7 +25,10 @@ cask "audiorouter" do
 
   postflight_steps do
     set_ownership "/Library/Audio/Plug-Ins/HAL/AudioRouter.driver", user: "root", group: "wheel"
-    terminate_process "coreaudiod", sudo: true
+    # During upgrades, let Core Audio finish restarting after the old driver was removed.
+    run "/bin/sleep", args: ["3"]
+    terminate_process "coreaudiod", sudo: true, attempts: 5,
+                                   failure_message: "Core Audio restart failed. Restart your Mac to load the driver."
   end
 
   uninstall_postflight_steps do
