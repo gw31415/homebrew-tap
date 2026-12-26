@@ -1,6 +1,6 @@
 cask "koe" do
-  version "0.2.1"
-  sha256 "0ed80f0f3e0d70f0d508b9478cd5664cefcd3c21e43be4c1e5bdc39ecd7f40bf"
+  version "0.4.2"
+  sha256 "f11f83657a20ab2001d9b8f1716a8e129f495f212b1b6d9cd14b196eab39a46b"
 
   url "https://github.com/gw31415/koe/releases/download/v#{version}/Koe-macos-arm64.zip"
   name "Koe"
@@ -29,6 +29,7 @@ cask "koe" do
 
   caveats <<~EOS
     Installing or removing Koe restarts Core Audio and briefly interrupts audio.
+    Route your microphone to the Koe output with AudioRouter or another router.
     Select Koe as the microphone in your calling or recording app.
   EOS
 end
