@@ -15,11 +15,11 @@ cask "audiorouter" do
   depends_on arch: :arm64
   depends_on macos: :sequoia
 
-  binary "audiorouter"
-  bash_completion "completions/audiorouter.bash"
-  zsh_completion "completions/audiorouter.zsh"
-  fish_completion "completions/audiorouter.fish"
-  artifact "AudioRouter.driver", target: "/Library/Audio/Plug-Ins/HAL/AudioRouter.driver"
+  binary "AudioRouter/audiorouter"
+  bash_completion "AudioRouter/completions/audiorouter.bash"
+  zsh_completion "AudioRouter/completions/audiorouter.zsh"
+  fish_completion "AudioRouter/completions/audiorouter.fish"
+  artifact "AudioRouter/AudioRouter.driver", target: "/Library/Audio/Plug-Ins/HAL/AudioRouter.driver"
 
   postflight_steps do
     set_ownership "/Library/Audio/Plug-Ins/HAL/AudioRouter.driver", user: "root", group: "wheel"
