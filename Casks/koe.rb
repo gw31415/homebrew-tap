@@ -1,6 +1,6 @@
 cask "koe" do
-  version "0.4.8"
-  sha256 "4d7ad53e080b9e56d906a908396088a23f34aadce896ed708f48446e95a502f3"
+  version "0.5.0"
+  sha256 "6f8efb7f6679650c5c0aeb57c84c99b3aeb8824ce392660cc535bd2cfe133ceb"
 
   url "https://github.com/gw31415/koe/releases/download/v#{version}/Koe-macos-arm64.zip"
   name "Koe"
@@ -16,7 +16,9 @@ cask "koe" do
 
   postflight_steps do
     set_ownership "/Library/Audio/Plug-Ins/HAL/Koe.driver", user: "root", group: "wheel"
-    terminate_process "coreaudiod", sudo: true
+    run "/bin/sleep", args: ["3"]
+    terminate_process "coreaudiod", sudo: true, attempts: 5,
+                                   failure_message: "Core Audio restart failed. Restart your Mac to load the driver."
   end
 
   uninstall_postflight_steps do
