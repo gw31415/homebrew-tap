@@ -1,16 +1,15 @@
 cask "appcapture" do
-  version "1.0.0"
-  sha256 "70dc2f04d619082d12832bc676ef47a6b891654741b5a0f129b44269decd1725"
+  version "1.0.1"
+  sha256 "c840eee87b222dd059d83479f1b48bac455e4db145568c35d3fd4dd3aa2fde44"
 
-  url "https://github.com/gw31415/audiorouter/releases/download/appcapture-v#{version}/AppCapture-macos-arm64.zip"
+  url "https://github.com/gw31415/appcapture/releases/download/v#{version}/AppCapture-macos-arm64.zip"
   name "AppCapture"
   desc "Capture audio from selected apps as virtual microphone inputs"
   homepage "https://github.com/gw31415/appcapture"
 
   livecheck do
     url :url
-    regex(/^appcapture-v(\d+(?:\.\d+)+)$/i)
-    strategy :github_releases
+    strategy :github_latest
   end
 
   depends_on arch: :arm64
