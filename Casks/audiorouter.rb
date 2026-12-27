@@ -1,6 +1,6 @@
 cask "audiorouter" do
-  version "0.7.0"
-  sha256 "4658793195e8542f39b5c7a7f566f71d518501877f848378c5d26e9c07d654fd"
+  version "0.8.0"
+  sha256 "73c99f173bebfcb5c128a17490abe24918767ebfb177742e3d27a334ef25f348"
 
   url "https://github.com/gw31415/audiorouter/releases/download/v#{version}/AudioRouter-macos-arm64.zip"
   name "AudioRouter"
