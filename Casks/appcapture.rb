@@ -5,7 +5,7 @@ cask "appcapture" do
   url "https://github.com/gw31415/audiorouter/releases/download/appcapture-v#{version}/AppCapture-macos-arm64.zip"
   name "AppCapture"
   desc "Capture audio from selected apps as virtual microphone inputs"
-  homepage "https://github.com/gw31415/audiorouter/tree/main/apps/appcapture"
+  homepage "https://github.com/gw31415/appcapture"
 
   livecheck do
     url :url
