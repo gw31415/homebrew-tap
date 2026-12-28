@@ -1,10 +1,10 @@
 cask "audiorouter" do
-  version "0.8.0"
-  sha256 "73c99f173bebfcb5c128a17490abe24918767ebfb177742e3d27a334ef25f348"
+  version "0.9.0"
+  sha256 "0b1315f73af0436bf1ba3cc5b64676f74ef2f7701d8a24ea9a1c2b69d77edeb3"
 
   url "https://github.com/gw31415/audiorouter/releases/download/v#{version}/AudioRouter-macos-arm64.zip"
   name "AudioRouter"
-  desc "Route and mix audio with virtual loopback devices and a local dashboard"
+  desc "Route and mix audio with a local dashboard and optional device providers"
   homepage "https://github.com/gw31415/audiorouter"
 
   livecheck do
@@ -21,22 +21,10 @@ cask "audiorouter" do
   bash_completion "AudioRouter/completions/audiorouter.bash"
   zsh_completion "AudioRouter/completions/audiorouter.zsh"
   fish_completion "AudioRouter/completions/audiorouter.fish"
-  artifact "AudioRouter/AudioRouter.driver", target: "/Library/Audio/Plug-Ins/HAL/AudioRouter.driver"
-
-  postflight_steps do
-    set_ownership "/Library/Audio/Plug-Ins/HAL/AudioRouter.driver", user: "root", group: "wheel"
-    # During upgrades, let Core Audio finish restarting after the old driver was removed.
-    run "/bin/sleep", args: ["3"]
-    terminate_process "coreaudiod", sudo: true, attempts: 5,
-                                   failure_message: "Core Audio restart failed. Restart your Mac to load the driver."
-  end
-
-  uninstall_postflight_steps do
-    terminate_process "coreaudiod", sudo: true
-  end
 
   caveats <<~EOS
-    Installing or removing AudioRouter restarts Core Audio and briefly interrupts audio.
+    Install gw31415/tap/virtualmix for virtual mixes, including microphone-only devices.
+    When upgrading from 0.8 or earlier, the old HAL driver is removed.
     Open AudioRouter.app or run audiorouter dashboard to configure routes.
     If upgrading from a standalone service, close the old dashboard and run
     audiorouter service restart. For login startup, run audiorouter service enable
