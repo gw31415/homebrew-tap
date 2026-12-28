@@ -1,6 +1,6 @@
 cask "virtualmix-clap" do
-  version "0.2.0"
-  sha256 "5d9b75ac91a2d3726a8ae261369a64a36240c8a2cecd8eff17c560a4392c1deb"
+  version "0.2.1"
+  sha256 "c178f4f3d265a084a11b5f046c7c4bcd22f96b43057ffabe198676db530bb16b"
 
   url "https://github.com/gw31415/virtualmix/releases/download/v#{version}/VirtualMix-CLAP-macos-arm64.zip"
   name "VirtualMix CLAP"

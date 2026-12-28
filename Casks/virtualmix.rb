@@ -1,6 +1,6 @@
 cask "virtualmix" do
-  version "0.2.0"
-  sha256 "4a461b810a0ea5525c2459b07418eedcf484f8e037fdcde34671a1fad0182531"
+  version "0.2.1"
+  sha256 "d71dfab24da5d08084939c7f232f4f54424b829416f49ee08d1f8c887a39f921"
 
   url "https://github.com/gw31415/virtualmix/releases/download/v#{version}/VirtualMix-macos-arm64.zip"
   name "VirtualMix"
