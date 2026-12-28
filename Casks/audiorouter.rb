@@ -1,6 +1,6 @@
 cask "audiorouter" do
-  version "0.9.0"
-  sha256 "0b1315f73af0436bf1ba3cc5b64676f74ef2f7701d8a24ea9a1c2b69d77edeb3"
+  version "0.10.0"
+  sha256 "1d1335f393ddfbe1da9cae1a24bd8383dd9924966f34063dabdfb1113f4f9cb5"
 
   url "https://github.com/gw31415/audiorouter/releases/download/v#{version}/AudioRouter-macos-arm64.zip"
   name "AudioRouter"
@@ -24,7 +24,11 @@ cask "audiorouter" do
 
   caveats <<~EOS
     Install gw31415/tap/virtualmix for virtual mixes, including microphone-only devices.
-    When upgrading from 0.8 or earlier, the old HAL driver is removed.
+    Before upgrading from 0.8 or earlier, run scripts/preserve-mix-uids.py from
+    the new AudioRouter source while your current mixes are still running.
+    The upgrade removes the old HAL driver. VirtualMix 0.1.1 or later can
+    keep the saved Core Audio UIDs.
+    https://github.com/gw31415/audiorouter/blob/v#{version}/scripts/preserve-mix-uids.py
     Open AudioRouter.app or run audiorouter dashboard to configure routes.
     If upgrading from a standalone service, close the old dashboard and run
     audiorouter service restart. For login startup, run audiorouter service enable
