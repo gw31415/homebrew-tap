@@ -1,10 +1,10 @@
 cask "virtualmix" do
-  version "0.1.0"
-  sha256 "20b22466e6004716b87e00df7e0462009f83d7648f93abe62f12a47ea10d7854"
+  version "0.1.1"
+  sha256 "629d7f59eb9efce86d1ed858f6531e361baeb43c90bce7b0be5062718293fea4"
 
   url "https://github.com/gw31415/virtualmix/releases/download/v#{version}/VirtualMix-macos-arm64.zip"
   name "VirtualMix"
-  desc "Create low-latency virtual audio mixes for macOS"
+  desc "Create low-latency virtual audio mixes"
   homepage "https://github.com/gw31415/virtualmix"
 
   livecheck do

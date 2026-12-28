@@ -1,6 +1,6 @@
 cask "appcapture" do
-  version "1.0.1"
-  sha256 "c840eee87b222dd059d83479f1b48bac455e4db145568c35d3fd4dd3aa2fde44"
+  version "1.0.2"
+  sha256 "2e6b8cf500112aa7fd47a7e3690261f7427454e86570e3cd58ea0e7e1c607db4"
 
   url "https://github.com/gw31415/appcapture/releases/download/v#{version}/AppCapture-macos-arm64.zip"
   name "AppCapture"
