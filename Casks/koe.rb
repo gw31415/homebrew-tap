@@ -1,6 +1,6 @@
 cask "koe" do
-  version "0.7.1"
-  sha256 "fa88627f1fc9674fc8f312638d2f972bc6867e5caf5f97739633941ddb9419f5"
+  version "0.7.2"
+  sha256 "8edc221aec60dc125c94443398fff4f6c3f86800f3e4c7a8cbb20d5e18d7f5f3"
 
   url "https://github.com/gw31415/koe/releases/download/v#{version}/Koe-macos-arm64.zip"
   name "Koe"

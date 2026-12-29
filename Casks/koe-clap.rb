@@ -1,6 +1,6 @@
 cask "koe-clap" do
-  version "0.7.1"
-  sha256 "488df9c19cccd3cdffbc6d7adf9a6cd44691cd547ef8d7aa7f4181b1d553b4d7"
+  version "0.7.2"
+  sha256 "58c10d07ffdbc24c2d4142d4758f36a69a0c05db936bc78d61ef77ea6e0652d9"
 
   url "https://github.com/gw31415/koe/releases/download/v#{version}/Koe-CLAP-macos-arm64.zip"
   name "Koe CLAP"
