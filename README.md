@@ -114,3 +114,14 @@ profile が指す順に署名し、公証して staple します。macOS で動�
 ## License
 
 [MIT](LICENSE)
+
+## [biro](https://github.com/gw31415/biro)
+
+ソースコードや unified diff を端末で色分けして表示します。Apple Silicon 搭載の Mac（macOS 15 以降）で使えます。
+
+```sh
+brew install gw31415/tap/biro
+diff -u old.rs new.rs | biro
+```
+
+追加行と削除行の記号はそのまま色分けされます。コードの構文も着色するには、[言語ごとの設定手順](https://github.com/gw31415/biro#コードの着色)をご覧ください。
