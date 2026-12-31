@@ -1,8 +1,8 @@
 class Biro < Formula
   desc "Highlight source code and unified diffs in the terminal"
   homepage "https://github.com/gw31415/biro"
-  url "https://github.com/gw31415/biro/releases/download/v0.1.1/biro-0.1.1-aarch64-apple-darwin.tar.gz"
-  sha256 "be9ddcc1f9125641d715587f5a6fc992340fee1f23384d42430c5e8115965121"
+  url "https://github.com/gw31415/biro/releases/download/v0.1.2/biro-0.1.2-aarch64-apple-darwin.tar.gz"
+  sha256 "57a25dc18f576ffccf3c5286d25d7ffac80f3bdf89858e70129627798c3fdddf"
   license "GPL-3.0-only"
 
   depends_on arch: :arm64
