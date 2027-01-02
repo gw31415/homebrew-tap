@@ -1,6 +1,6 @@
 cask "amacskk" do
-  version "2.23.2,12"
-  sha256 "052dd67604de61a36944f9af698fe38a3bea3dde62aa2f339e0368239fd77a0a"
+  version "2.23.3,37"
+  sha256 "39261491f253a7ea507dc089fe57be70cad5f016efddb4ef0c4c4769dc5c1887"
 
   url "https://github.com/gw31415/amacSKK/releases/download/amacSKK-#{version.csv.first}-#{version.csv.second}/amacSKK.zip"
   name "amacSKK"
